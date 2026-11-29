@@ -86,13 +86,13 @@ fi
 [ -e /dsp ] || ln -s /vendor/dsp /dsp || \
     fail "could not expose the stock /dsp path"
 
-# Qualcomm's audio processes are built against the framework Binder ABI from
-# the installed Ace 6 system. Recovery's Binder-NDK library is close enough to
-# load but is not compatible with the vendor-side Binder snapshot, causing
-# audioadsprpcd and dspservice to restart before AudioPD comes up. Expose only
-# the two ABI-matched Binder libraries rather than overlaying /system.
-system_lib64="${system_root}/system/lib64"
-[ -f "${system_lib64}/libbinder.so" ] || system_lib64="${system_root}/lib64"
+# servicemanager runs AERA's recovery /system/lib64/libbinder.so (4baf1088),
+# but the stock system image carries a different libbinder.so (874078e). The
+# vendor audio stack must use the same Binder ABI as servicemanager or its
+# registerAsService transaction fails (dspservice DspHalService.cpp:64). Bind
+# AERA's recovery Binder library (matching servicemanager) into the audio ABI
+# directory instead of the stock one.
+system_lib64="/system/lib64"
 bind_file_read_only() {
     source_file="$1"
     target_file="$2"
