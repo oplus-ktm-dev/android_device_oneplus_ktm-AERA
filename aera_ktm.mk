@@ -19,7 +19,7 @@
 #
 
 
- AERA_MAINTAINER := Jonas Salo & Daniel Springer
+ AERA_MAINTAINER := xiaoka6666
  AERA_SCREEN_H := 2800
  AERA_STATUS_H := 141
  AERA_HIDE_NOTCH := 1
