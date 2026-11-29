@@ -18,10 +18,6 @@
 - [X] Audio (AGM/PAL) using the installed OnePlus Ace 6 stock partitions
 - [X] Mobile data (CN NV backing) via `aera-cellular-provider`
 
-## Not working
-
-- [ ] TMS secure-element service runtime start (binary present, SELinux seclabel pending)
-
 # How To Build
 
 ```
