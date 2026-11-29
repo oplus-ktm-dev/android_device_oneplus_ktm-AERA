@@ -23,7 +23,7 @@
 ```
 cd ~/android/AERA_16.0
 source build/envsetup.sh
-lunch twrp_ktm-eng
+lunch twrp_ktm-bp2a-eng
 mka adbd recoveryimage
 ```
 
