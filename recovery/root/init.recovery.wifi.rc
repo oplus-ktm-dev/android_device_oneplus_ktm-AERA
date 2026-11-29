@@ -25,3 +25,13 @@ service aera-wlan-ready /system/bin/sh -c "until test -e /sys/class/net/wlan0; d
     user root
     group root
     seclabel u:r:recovery:s0
+
+# AERA recovery DNS: after WiFi DHCP publishes a DNS server, bind a writable
+# resolv.conf over the read-only placeholder so domain resolution works.
+# /etc is a symlink to /system/etc, so the placeholder lives at
+# /system/etc/resolv.conf and is reachable via /etc/resolv.conf.
+on property:net.wlan0.dns1=*
+    mkdir /data/vendor 0771 system system
+    mkdir /data/vendor/wifi 0771 system system
+    write /data/vendor/wifi/resolv.conf "nameserver $(net.wlan0.dns1)\n"
+    mount -o bind /data/vendor/wifi/resolv.conf /etc/resolv.conf
